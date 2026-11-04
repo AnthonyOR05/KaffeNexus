@@ -8,12 +8,9 @@
   const CLAVE_ACTIVA = 'kn-direccion-activa';
   let tipoActivo = 'Todos';
 
-  // ---------- Saludo y cierre de sesión ----------
+  // ---------- Barra lateral y saludo ----------
+  Componentes.barraLateral('inicio');
   $('saludo').textContent = 'Hola, ' + usuario.nombre.split(' ')[0];
-  $('btn-salir').addEventListener('click', function(){
-    Auth.cerrarSesion();
-    location.href = 'index.html';
-  });
 
   // ---------- Dirección de entrega ----------
   const dialogo = $('dlg-direccion'), formDir = $('form-direccion'), inputNueva = $('dir-nueva');
@@ -93,16 +90,8 @@
   ).join('');
 
   // ---------- Sucursales ----------
-  const todasLasSucursales = () => DATOS.cafeterias.flatMap(c =>
-    c.sucursales.map(s => Object.assign({}, s, { cafeteriaId: c.id, nombre: c.nombre, tipos: c.tipos }))
-  );
-
-  function tarjeta(s){
-    return '<a class="branch-card" href="cafeteria.html?id=' + s.cafeteriaId + '&amp;sucursal=' + s.id + '">' +
-      '<div class="branch-photo" aria-hidden="true"><span class="rating-chip">★ ' + s.calificacion.toFixed(1) + '</span></div>' +
-      '<div class="branch-info"><h3>' + KN.esc(s.nombre) + '</h3>' +
-      '<div class="meta">' + KN.esc(s.colonia) + ' · ' + s.tipos.join(' · ') + ' · ' + s.distanciaKm.toFixed(1) + ' km</div></div></a>';
-  }
+  const todasLasSucursales = Componentes.todasLasSucursales;
+  const tarjeta = Componentes.tarjetaSucursal;
 
   function pintarSucursales(){
     const lista = todasLasSucursales()

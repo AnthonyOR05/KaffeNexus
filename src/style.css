@@ -328,3 +328,77 @@ dialog legend{font-size:.85rem; font-weight:600; color:var(--ink-soft); margin-b
 
 /* Garantiza que el atributo hidden siempre oculte el elemento */
 [hidden]{display:none !important;}
+
+
+/* ================= LOTE 2: BUSCAR, CAFETERÍA Y CARRITO ================= */
+.btn-volver{background:none; border:none; color:var(--copper-text); font-weight:600; font-size:.95rem; padding:8px 4px; border-radius:var(--radius-s);}
+.page-title{font-size:clamp(1.6rem,3vw,2.1rem); font-weight:600; margin-bottom:6px;}
+.btn-bloque{display:block; width:100%; text-align:center; margin-top:18px;}
+.link-btn{background:none; border:none; color:var(--copper-text); font-weight:600; text-decoration:underline; padding:4px; font-size:.9rem;}
+
+.search-form{display:flex; gap:12px; align-items:flex-start; flex-wrap:wrap; margin:18px 0 8px;}
+.search-form .field{flex:1 1 300px; margin:0;}
+.search-form .btn{margin-top:28px; padding:14px 28px;}
+
+.cafe-head{margin-bottom:14px;}
+.cafe-head .meta{color:var(--ink-soft); margin-top:4px;}
+
+.product-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; margin-bottom:34px;}
+.product-card{
+  display:flex; flex-direction:column; gap:8px; text-align:left;
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius-l);
+  padding:18px; color:inherit; font:inherit; transition:border-color .15s, transform .15s;
+}
+.product-card:hover{border-color:var(--copper); transform:translateY(-2px);}
+.pc-nombre{font-family:'Fraunces',serif; font-weight:600; font-size:1.08rem;}
+.pc-desc{color:var(--ink-soft); font-size:.86rem; line-height:1.45; flex:1;}
+.pc-precio{font-weight:700; color:var(--copper-text);}
+
+/* Panel del producto */
+#dlg-producto{width:min(94vw,540px); max-height:92vh; overflow-y:auto;}
+.producto-imagen{
+  height:150px; border-radius:var(--radius-s); margin-bottom:16px;
+  display:flex; align-items:center; justify-content:center; color:#E8D9BF;
+  background:linear-gradient(135deg,#3B2A1C,#1E1510);
+}
+.producto-precio{margin-bottom:16px; color:var(--ink-soft);}
+.producto-precio strong, .producto-total strong{color:var(--ink);}
+.producto-total{font-size:1.15rem; margin:16px 0 4px;}
+.opciones{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px;}
+.opcion{display:flex; gap:8px; align-items:flex-start; padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius-s); cursor:pointer; font-size:.9rem;}
+.opcion input{margin-top:3px; accent-color:var(--copper);}
+.opcion small{display:block; color:var(--ink-soft);}
+.cantidad-fila{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:6px;}
+.cantidad-fila small{color:var(--ink-soft);}
+.stepper{display:inline-flex; align-items:center; gap:4px; border:1px solid var(--line); border-radius:999px; padding:3px;}
+.stepper button{width:34px; height:34px; border-radius:50%; border:none; background:var(--ink); color:var(--cream); font-size:1.1rem; font-weight:700;}
+.stepper button:disabled{opacity:.35; cursor:not-allowed;}
+.stepper output{min-width:34px; text-align:center; font-weight:700;}
+
+/* Carrito */
+.cart-layout{display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:28px; align-items:start; margin-top:10px;}
+.cart-list{list-style:none;}
+.cart-item{display:grid; grid-template-columns:minmax(0,1fr) auto auto auto; gap:6px 18px; align-items:center; padding:16px 0; border-bottom:1px solid var(--line);}
+.cart-item h3{font-size:1.05rem; font-weight:600;}
+.cart-item .meta{color:var(--ink-soft); font-size:.85rem; margin-top:2px;}
+.ci-total{font-weight:700; min-width:84px; text-align:right;}
+.resumen{background:var(--card); border:1px solid var(--line); border-radius:var(--radius-l); padding:22px;}
+.resumen h2{font-size:1.2rem; margin-bottom:16px;}
+.resumen-fila{display:flex; justify-content:space-between; padding:6px 0; font-size:.95rem;}
+.resumen-fila.total{border-top:1px solid var(--line); margin-top:8px; padding-top:14px; font-weight:700; font-size:1.15rem;}
+.codigo-form{margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--line);}
+.codigo-form label{display:block; font-size:.85rem; font-weight:600; margin-bottom:6px;}
+.codigo-fila{display:flex; gap:8px;}
+.codigo-fila input{flex:1; min-width:0; padding:11px 14px; border:1px solid var(--line); border-radius:var(--radius-s); background:var(--cream); color:var(--ink); font:inherit; text-transform:uppercase;}
+.codigo-fila input[readonly]{opacity:.8;}
+.codigo-fila .btn{padding:11px 16px;}
+
+@media (max-width: 900px){
+  .cart-layout{grid-template-columns:minmax(0,1fr);}
+  .cart-item{grid-template-columns:minmax(0,1fr) auto;}
+  .ci-total{text-align:left;}
+}
+
+/* Ajustes de espaciado del panel del producto */
+#tamano-error{margin:-12px 0 16px;}
+.producto-total{margin-bottom:14px;}

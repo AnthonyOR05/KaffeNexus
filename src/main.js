@@ -47,6 +47,15 @@ const KN = {
   totalCarrito(){
     const carrito = KN.leer('kn-carrito', []);
     return carrito.reduce((suma, item) => suma + (item.cantidad || 0), 0);
+  },
+
+  // Actualiza el globo y el nombre accesible del carrito en la página actual
+  actualizarContador(){
+    const total = KN.totalCarrito();
+    document.querySelectorAll('[data-carrito-contador]').forEach(el => { el.textContent = total; });
+    document.querySelectorAll('[data-carrito-enlace]').forEach(el => {
+      el.setAttribute('aria-label', 'Carrito, ' + total + (total === 1 ? ' producto' : ' productos'));
+    });
   }
 };
 
@@ -63,10 +72,13 @@ document.addEventListener('DOMContentLoaded', function(){
     });
   });
 
-  // Contador del carrito
-  const total = KN.totalCarrito();
-  document.querySelectorAll('[data-carrito-contador]').forEach(function(el){ el.textContent = total; });
-  document.querySelectorAll('[data-carrito-enlace]').forEach(function(el){
-    el.setAttribute('aria-label', 'Carrito, ' + total + (total === 1 ? ' producto' : ' productos'));
+  KN.actualizarContador();
+
+  // Botón "Volver": regresa a la pantalla anterior (o a Inicio si no hay historial)
+  document.querySelectorAll('[data-volver]').forEach(function(boton){
+    boton.addEventListener('click', function(){
+      if(document.referrer && history.length > 1) history.back();
+      else location.href = 'app.html';
+    });
   });
 });

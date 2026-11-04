@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Carrito — KaffeNexus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/styles.css">
+    <script src="./src/main.js"></script>
+</head>
+<body>
+    <button type="button" class="theme-toggle" aria-label="Cambiar entre tema claro y oscuro">◐ Tema</button>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <section class="app-page">
+    <aside class="sidebar" id="barra-lateral"></aside>
+
+    <main class="main" id="contenido">
+        <div class="top-bar">
+        <button type="button" class="btn-volver" data-volver>← Volver</button>
+        <a class="cart-btn" href="carrito.html" data-carrito-enlace aria-label="Carrito, 0 productos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 7H6"/></svg>
+            Carrito <span class="cart-count" data-carrito-contador aria-hidden="true">0</span>
+        </a>
+        </div>
+
+        <h1 class="page-title">Tu carrito</h1>
+
+        <section id="carrito-vacio" hidden>
+        <p class="section-sub">Tu carrito está vacío. Elige una cafetería para comenzar tu pedido.</p>
+        <a class="btn btn-primary" href="app.html">Ver cafeterías</a>
+        </section>
+
+        <div id="carrito-contenido" hidden>
+        <p class="section-sub"><span id="carrito-cafeteria"></span> · <a class="link-btn" id="enlace-menu" href="app.html">Agregar más productos</a></p>
+        <p class="error-msg" id="aviso-carrito" role="alert"></p>
+
+        <div class="cart-layout">
+            <ul class="cart-list" id="lista-carrito"></ul>
+
+            <aside class="resumen" aria-labelledby="titulo-resumen">
+            <h2 id="titulo-resumen">Resumen del pedido</h2>
+
+            <form id="form-codigo" class="codigo-form" novalidate>
+                <label for="codigo">Código promocional</label>
+                <div class="codigo-fila">
+                <input id="codigo" name="codigo" type="text" autocomplete="off" placeholder="Ej. FIRST30" aria-describedby="codigo-error codigo-ok">
+                <button type="submit" class="btn btn-outline" id="btn-aplicar">Aplicar</button>
+                <button type="button" class="btn btn-outline" id="btn-quitar-codigo" hidden>Quitar</button>
+                </div>
+                <p class="error-msg" id="codigo-error" role="alert"></p>
+                <p class="ok-msg" id="codigo-ok" role="status"></p>
+            </form>
+
+            <div class="resumen-fila"><span>Subtotal</span><span id="r-subtotal"></span></div>
+            <div class="resumen-fila" id="fila-descuento" hidden><span>Descuento</span><span id="r-descuento"></span></div>
+            <div class="resumen-fila"><span>Envío</span><span id="r-envio"></span></div>
+            <div class="resumen-fila total"><span>Total</span><span id="r-total"></span></div>
+
+            <a class="btn btn-primary btn-bloque" href="pago.html">Confirmar pedido</a>
+            </aside>
+        </div>
+        </div>
+    </main>
+    </section>
+
+    <script src="./src/data.js"></script>
+    <script src="./src/auth.js"></script>
+    <script src="./src/componentes.js"></script>
+    <script src="./src/carrito.js"></script>
+    <script src="./src/carrito-pantalla.js"></script>
+</body>
+</html>

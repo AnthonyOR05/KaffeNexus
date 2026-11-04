@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Buscar — KaffeNexus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/styles.css">
+    <script src="./src/main.js"></script>
+</head>
+<body>  
+    <button type="button" class="theme-toggle" aria-label="Cambiar entre tema claro y oscuro">◐ Tema</button>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <section class="app-page">
+    <aside class="sidebar" id="barra-lateral"></aside>
+
+    <main class="main" id="contenido">
+        <div class="top-bar">
+        <button type="button" class="btn-volver" data-volver>← Volver</button>
+        <a class="cart-btn" href="carrito.html" data-carrito-enlace aria-label="Carrito, 0 productos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 7H6"/></svg>
+            Carrito <span class="cart-count" data-carrito-contador aria-hidden="true">0</span>
+        </a>
+        </div>
+
+        <h1 class="page-title">Buscar</h1>
+        <p class="section-sub">Escribe un tipo de café o el nombre de una cafetería</p>
+
+        <form id="form-buscar" class="search-form" role="search" novalidate>
+        <div class="field">
+            <label for="consulta">Tipo de café o cafetería</label>
+            <input id="consulta" name="consulta" type="search" autocomplete="off" placeholder="Ej. Latte, Mocha o Café del Centro" aria-describedby="consulta-error">
+            <p class="error-msg" id="consulta-error" role="alert"></p>
+        </div>
+        <button type="submit" class="btn btn-primary">Buscar</button>
+        </form>
+
+        <p class="section-sub" id="estado-busqueda" role="status"></p>
+        <div class="branch-grid" id="resultados"></div>
+    </main>
+    </section>
+
+    <script src="./src/data.js"></script>
+    <script src="./src/auth.js"></script>
+    <script src="./src/componentes.js"></script>
+    <script src="./src/buscar.js"></script>
+</body>
+</html>
