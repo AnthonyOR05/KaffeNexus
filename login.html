@@ -11,35 +11,56 @@
     <script src="./src/main.js"></script>
 </head>
 <body>
-    <button class="theme-toggle" onclick="toggleTheme()">◐ Tema</button>
+    <button type="button" class="theme-toggle" aria-label="Cambiar entre tema claro y oscuro">◐ Tema</button>
+    <a class="skip-link" href="#form-login">Saltar al formulario</a>
+    
     <section class="login-page">
-        <div class="login-visual">
-            <div class="brand-mark">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="26" height="26"><path d="M4 8h13a3 3 0 0 1 0 6h-1"/><path d="M4 8v7a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8"/></svg>
-                KaffeNexus
-            </div>
-            <div class="login-quote">
-                "Del grano a la puerta, sin perder ni una gota de calidad."
-                <span>SISTEMA DE PEDIDOS ESPECIALIZADO</span>
-            </div>
+    <div class="login-visual">
+        <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="26" height="26" aria-hidden="true"><path d="M4 8h13a3 3 0 0 1 0 6h-1"/><path d="M4 8v7a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8"/></svg>
+        KaffeNexus
         </div>
-        <div class="login-panel">
-            <div class="login-card">
-                <a class="back-link" href="index.html">← Volver al inicio</a>
-                <h2>Iniciar sesión</h2>
-                <div class="sub">Ingresa a tu cuenta para continuar con tu pedido</div>
-                <div class="field">
-                    <label>Correo electrónico</label>
-                    <input type="email" placeholder="tu@correo.com">
-                </div>
-                <div class="field">
-                    <label>Contraseña</label>
-                    <input type="password" placeholder="••••••••">
-                </div>
-                <button type="button" class="login-submit" onclick="location.href='app.html'">Ingresar</button>
-                <div class="login-foot">¿Olvidaste tu contraseña?</div>
-            </div>
+        <div class="login-quote">
+        "Del grano a la puerta, sin perder ni una gota de calidad."
+        <span>SISTEMA DE PEDIDOS ESPECIALIZADO</span>
         </div>
+    </div>
+    <main class="login-panel">
+        <div class="login-card">
+        <a class="back-link" href="index.html">← Volver al inicio</a>
+        <h1>Iniciar sesión</h1>
+        <p class="sub">Ingresa a tu cuenta para continuar con tu pedido</p>
+    
+        <form id="form-login" novalidate>
+            <div class="field">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" name="correo" type="email" autocomplete="username" placeholder="tu@correo.com" aria-describedby="correo-error">
+            <p class="error-msg" id="correo-error" role="alert"></p>
+            </div>
+            <div class="field">
+            <label for="clave">Contraseña</label>
+            <div class="pass-wrap">
+                <input id="clave" name="clave" type="password" autocomplete="current-password" placeholder="••••••••" aria-describedby="clave-error">
+                <button type="button" class="pass-toggle" id="ver-clave" aria-pressed="false" aria-controls="clave">Mostrar</button>
+            </div>
+            <p class="error-msg" id="clave-error" role="alert"></p>
+            </div>
+            <p class="error-msg form-error" id="aviso-login" role="alert"></p>
+            <button type="submit" class="login-submit" id="btn-ingresar">Ingresar</button>
+        </form>
+    
+        <a class="login-foot" href="recuperar.html">¿Olvidaste tu contraseña?</a>
+    
+        <details class="demo">
+            <summary>Datos de prueba (prototipo)</summary>
+            <p>Correo: cliente@kaffenexus.mx<br>Contraseña: Cafe1234</p>
+        </details>
+        </div>
+    </main>
     </section>
+    
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/formularios.js"></script>
 </body>
 </html>

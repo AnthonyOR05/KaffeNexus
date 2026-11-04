@@ -11,102 +11,96 @@
     <script src="./src/main.js"></script>
 </head>
 <body>
-    <button class="theme-toggle" onclick="toggleTheme()">◐ Tema</button>
+    <button type="button" class="theme-toggle" aria-label="Cambiar entre tema claro y oscuro">◐ Tema</button>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    
     <section class="app-page">
     <aside class="sidebar">
         <div class="brand-mark">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="24" height="24"><path d="M4 8h13a3 3 0 0 1 0 6h-1"/><path d="M4 8v7a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8"/></svg>
-            <span>KaffeNexus</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="26" height="26" aria-hidden="true"><path d="M4 8h13a3 3 0 0 1 0 6h-1"/><path d="M4 8v7a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8"/></svg>
+        <span>KaffeNexus</span>
         </div>
-        <nav class="nav-list">
-        <button class="nav-item active">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+        <nav class="nav-list" aria-label="Navegación principal">
+        <a class="nav-item" href="app.html" aria-current="page" aria-label="Inicio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
             <span>Inicio</span>
-        </button>
-        <button class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </a>
+        <a class="nav-item" href="buscar.html" aria-label="Buscar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
             <span>Buscar</span>
-        </button>
-        <button class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 8V6a3 3 0 0 1 6 0v2M4 8h10l1 12H3z"/></svg>
+        </a>
+        <a class="nav-item" href="pedidos.html" aria-label="Pedidos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 8V6a3 3 0 0 1 6 0v2M4 8h10l1 12H3z"/></svg>
             <span>Pedidos</span>
-        </button>
-        <button class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+        </a>
+        <a class="nav-item" href="perfil.html" aria-label="Perfil">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
             <span>Perfil</span>
-        </button>
+        </a>
         </nav>
-        <a class="nav-item sidebar-exit" href="index.html">← Cerrar sesión</a>
+        <button type="button" class="nav-item sidebar-exit" id="btn-salir">← Cerrar sesión</button>
     </aside>
-
-    <main class="main">
+    
+    <main class="main" id="contenido">
         <div class="top-bar">
-            <div class="location">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
-                <div>
-                <span class="lbl">Entregar en</span>
-                <span class="addr">Av. Principal 123, Ciudad</span>
-                </div>
-            </div>
-            <button class="cart-btn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 7H6"/></svg>
-                Carrito
-            </button>
+        <button type="button" class="location" id="btn-direccion" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>
+            <span class="lbl">Entregar en</span>
+            <span class="addr" id="direccion-activa">Elige una dirección</span>
+            </span>
+        </button>
+        <a class="cart-btn" href="carrito.html" data-carrito-enlace aria-label="Carrito, 0 productos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 7H6"/></svg>
+            Carrito <span class="cart-count" data-carrito-contador aria-hidden="true">0</span>
+        </a>
         </div>
-
-        <div class="search-row">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-            <input type="text" placeholder="Buscar por tipo de café">
+    
+        <h1 class="greeting" id="saludo">Hola</h1>
+    
+        <div class="pill-row" id="filtros" role="group" aria-label="Filtrar por tipo de café">
+        <button type="button" class="pill active" data-tipo="Todos" aria-pressed="true">Todos</button>
+        <button type="button" class="pill" data-tipo="Espresso" aria-pressed="false">Espresso</button>
+        <button type="button" class="pill" data-tipo="Cappuccino" aria-pressed="false">Cappuccino</button>
+        <button type="button" class="pill" data-tipo="Latte" aria-pressed="false">Latte</button>
+        <button type="button" class="pill" data-tipo="Americano" aria-pressed="false">Americano</button>
+        <button type="button" class="pill" data-tipo="Mocha" aria-pressed="false">Mocha</button>
         </div>
-
-        <div class="pill-row">
-            <button class="pill active">Todos</button>
-            <button class="pill">Espresso</button>
-            <button class="pill">Cappuccino</button>
-            <button class="pill">Latte</button>
-            <button class="pill">Americano</button>
-            <button class="pill">Mocha</button>
-        </div>
-
-        <div class="section-title">Promociones actuales</div>
-            <div class="promo-row">
-            <div class="promo-card">
-                <span class="promo-badge">FIRST30</span>
-                <h4>¡30% de descuento!</h4>
-                <p>En tu primera orden</p>
-            </div>
-            <div class="promo-card">
-                <span class="promo-badge">COMBO2X1</span>
-                <h4>2x1 en Cappuccino</h4>
-                <p>Válido de lunes a jueves</p>
-            </div>
-            <div class="promo-card">
-                <span class="promo-badge">FRIO15</span>
-                <h4>15% en bebidas frías</h4>
-                <p>Todo septiembre</p>
-            </div>
-        </div>
-
-        <div class="section-title">Sucursales cercanas</div>
-        <div class="branch-grid">
-        <div class="branch-card">
-            <div class="branch-photo"><span class="rating-chip">★ 4.9</span></div>
-            <div class="branch-info"><h4>Café del Centro</h4><div class="meta">Espresso · Repostería · 1.2 km</div></div>
-        </div>
-        <div class="branch-card">
-            <div class="branch-photo"><span class="rating-chip">★ 4.7</span></div>
-            <div class="branch-info"><h4>Tostado &amp; Co.</h4><div class="meta">Latte · Cold brew · 2.0 km</div></div>
-        </div>
-        <div class="branch-card">
-            <div class="branch-photo"><span class="rating-chip">★ 4.8</span></div>
-            <div class="branch-info"><h4>Aroma Studio</h4><div class="meta">Cappuccino · Postres · 2.6 km</div></div>
-        </div>
-        <div class="branch-card">
-            <div class="branch-photo"><span class="rating-chip">★ 4.6</span></div>
-            <div class="branch-info"><h4>La Molienda</h4><div class="meta">Americano · Snacks · 3.1 km</div></div>
-        </div>
-        </div>
+    
+        <h2 class="section-title">Promociones actuales</h2>
+        <div class="promo-row" id="promos" role="region" aria-label="Promociones actuales" tabindex="0"></div>
+    
+        <h2 class="section-title">Recomendado para ti</h2>
+        <p class="section-sub" id="recom-motivo"></p>
+        <div class="card-row" id="recomendaciones" role="region" aria-label="Recomendaciones" tabindex="0"></div>
+    
+        <h2 class="section-title">Sucursales cercanas</h2>
+        <p class="section-sub" id="conteo" aria-live="polite"></p>
+        <div class="branch-grid" id="sucursales"></div>
     </main>
     </section>
+    
+    <dialog id="dlg-direccion" aria-labelledby="dlg-titulo">
+    <form id="form-direccion" novalidate>
+        <h2 id="dlg-titulo">Dirección de entrega</h2>
+        <fieldset>
+        <legend>Direcciones guardadas</legend>
+        <div id="lista-direcciones"></div>
+        </fieldset>
+        <div class="field">
+        <label for="dir-nueva">O escribe una dirección nueva</label>
+        <input id="dir-nueva" name="dir-nueva" type="text" autocomplete="street-address" placeholder="Calle, número y colonia" aria-describedby="dir-nueva-error">
+        <p class="error-msg" id="dir-nueva-error" role="alert"></p>
+        </div>
+        <div class="dlg-actions">
+        <button type="button" class="btn btn-outline" id="dir-cancelar">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Usar esta dirección</button>
+        </div>
+    </form>
+    </dialog>
+    
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/inicio.js"></script>
 </body>
 </html>
