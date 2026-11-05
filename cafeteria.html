@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Buscar — KaffeNexus</title>
+    <title>Cafetería — KaffeNexus</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./src/styles.css">
-    <script src="./src/main.js"></script>
+    <link rel="stylesheet" href="src/style.css">
+    <script src="src/main.js"></script>
 </head>
-<body>  
+<body>
     <button type="button" class="theme-toggle" aria-label="Cambiar entre tema claro y oscuro">◐ Tema</button>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
@@ -26,26 +26,80 @@
         </a>
         </div>
 
-        <h1 class="page-title">Buscar</h1>
-        <p class="section-sub">Escribe un tipo de café o el nombre de una cafetería</p>
+        <section id="sin-cafeteria" hidden>
+        <p class="error-msg" id="mensaje-cafeteria" role="alert"></p>
+        <a class="btn btn-primary" href="app.html" style="margin-top:18px;">Ir a Inicio</a>
+        </section>
 
-        <form id="form-buscar" class="search-form" role="search" novalidate>
-        <div class="field">
-            <label for="consulta">Tipo de café o cafetería</label>
-            <input id="consulta" name="consulta" type="search" autocomplete="off" placeholder="Ej. Latte, Mocha o Café del Centro" aria-describedby="consulta-error">
-            <p class="error-msg" id="consulta-error" role="alert"></p>
+        <div id="menu-contenido">
+        <header class="cafe-head">
+            <h1 class="page-title" id="cafe-nombre"></h1>
+            <p class="meta" id="cafe-meta"></p>
+        </header>
+        <p class="ok-msg" id="estado-carrito" role="status"></p>
+        <div id="menu"></div>
         </div>
-        <button type="submit" class="btn btn-primary">Buscar</button>
-        </form>
-
-        <p class="section-sub" id="estado-busqueda" role="status"></p>
-        <div class="branch-grid" id="resultados"></div>
     </main>
     </section>
 
-    <script src="./src/data.js"></script>
-    <script src="./src/auth.js"></script>
-    <script src="./src/componentes.js"></script>
-    <script src="./src/buscar.js"></script>
+    <dialog id="dlg-producto" aria-labelledby="prod-nombre">
+    <form id="form-producto" novalidate>
+        <div class="producto-imagen" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" width="72" height="72"><path d="M4 8h13a3 3 0 0 1 0 6h-1"/><path d="M4 8v7a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8"/><path d="M8 3v2M12 3v2"/></svg>
+        </div>
+        <h2 id="prod-nombre"></h2>
+        <p class="section-sub" id="prod-descripcion"></p>
+        <p class="producto-precio">Precio base: <strong id="prod-precio"></strong></p>
+
+        <div id="prod-opciones">
+        <fieldset id="tamano" role="radiogroup" aria-describedby="tamano-error">
+            <legend>Tamaño</legend>
+            <div class="opciones" id="op-tamano"></div>
+        </fieldset>
+        <p class="error-msg" id="tamano-error" role="alert"></p>
+
+        <fieldset>
+            <legend>Tipo de leche</legend>
+            <div class="opciones" id="op-leche"></div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Endulzante</legend>
+            <div class="opciones" id="op-endulzante"></div>
+        </fieldset>
+        </div>
+
+        <div class="cantidad-fila">
+        <span id="etq-cantidad">Cantidad <small>(máximo 10 por producto)</small></span>
+        <div class="stepper" role="group" aria-labelledby="etq-cantidad">
+            <button type="button" id="menos" aria-label="Quitar una unidad">−</button>
+            <output id="cantidad" aria-live="polite">1</output>
+            <button type="button" id="mas" aria-label="Agregar una unidad">+</button>
+        </div>
+        </div>
+        <p class="error-msg" id="cantidad-error" role="alert"></p>
+
+        <p class="producto-total">Total: <strong id="prod-total"></strong></p>
+        <div class="dlg-actions">
+        <button type="button" class="btn btn-outline" id="prod-cerrar">Cerrar</button>
+        <button type="submit" class="btn btn-primary">Agregar</button>
+        </div>
+    </form>
+    </dialog>
+
+    <dialog id="dlg-conflicto" aria-labelledby="conf-titulo">
+    <h2 id="conf-titulo">¿Vaciar el carrito?</h2>
+    <p id="conf-texto" class="section-sub" style="margin:0 0 18px;"></p>
+    <div class="dlg-actions">
+        <button type="button" class="btn btn-outline" id="conf-cancelar">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="conf-vaciar">Vaciar y agregar</button>
+    </div>
+    </dialog>
+
+    <script src="src/data.js"></script>
+    <script src="src/auth.js"></script>
+    <script src="src/componentes.js"></script>
+    <script src="src/carrito.js"></script>
+    <script src="src/cafeteria.js"></script>
 </body>
 </html>
