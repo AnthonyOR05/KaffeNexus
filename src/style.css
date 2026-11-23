@@ -402,3 +402,19 @@ dialog legend{font-size:.85rem; font-weight:600; color:var(--ink-soft); margin-b
 /* Ajustes de espaciado del panel del producto */
 #tamano-error{margin:-12px 0 16px;}
 .producto-total{margin-bottom:14px;}
+
+
+/* ================= LOTE 3: PAGO Y CONFIRMACIÓN ================= */
+.bloque{background:var(--card); border:1px solid var(--line); border-radius:var(--radius-l); padding:20px; margin-bottom:18px;}
+.bloque-titulo{font-family:'Fraunces',serif; font-size:1.1rem; font-weight:600; padding:0 6px; margin-bottom:10px;}
+h2.bloque-titulo{padding:0;}
+fieldset.bloque .dir-opcion:last-child{margin-bottom:0;}
+.resumen-lista{list-style:none; margin-bottom:12px; font-size:.9rem;}
+.resumen-lista li{display:flex; justify-content:space-between; gap:12px; padding:3px 0;}
+.resumen .meta{color:var(--ink-soft); font-size:.88rem; margin-bottom:8px;}
+.conf-numero{font-family:'Fraunces',serif; font-size:clamp(1.8rem,5vw,2.6rem); font-weight:700; color:var(--copper-text); margin-top:4px;}
+.detalle div{display:flex; justify-content:space-between; gap:16px; padding:9px 0; border-bottom:1px solid var(--line);}
+.detalle div:last-child{border-bottom:none;}
+.detalle dt{color:var(--ink-soft);}
+.detalle dd{font-weight:600; text-align:right;}
+.acciones{display:flex; gap:12px; flex-wrap:wrap; margin-top:6px;}

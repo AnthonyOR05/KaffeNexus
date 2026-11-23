@@ -1,11 +1,15 @@
-/* DATOS SIMULANDO UNA BASE DE DATOS */
+/* KaffeNexus — datos simulados de la versión web 1.0
+   Cada arreglo imita una tabla de la base de datos propuesta (Usuarios, Cafeterías con
+   sucursales, Productos, Opciones de personalización, Promociones y Direcciones).
+   Al construir el backend (ASP.NET Core + SQL Server) este archivo se sustituye por
+   llamadas a la API REST. */
 const DATOS = {
   costoEnvio: 25,
 
   usuarios: [
     {
       id: 1,
-      nombre: 'Anthony Ordoñez',
+      nombre: 'Anthony Ordóñez',
       correo: 'cliente@kaffenexus.mx',
       // La contraseña nunca se guarda en claro: se guarda SHA-256(sal + contraseña).
       // En producción se usará BCrypt en el servidor. Contraseña de prueba: Cafe1234
@@ -108,11 +112,18 @@ const DATOS = {
   // dias: 0 = domingo ... 6 = sábado. soloFria: el descuento aplica solo a bebidas frías.
   promociones: [
     { id: 1, codigo: 'FIRST30', titulo: '¡30% de descuento!', descripcion: 'En tu primera orden',
-      tipo: 'porcentaje', valor: 30 },
+      tipo: 'porcentaje', valor: 30, unUso: true },
     { id: 2, codigo: 'COMBO2X1', titulo: '2x1 en Cappuccino', descripcion: 'Válido de lunes a jueves',
       tipo: 'dosPorUno', categoria: 'Cappuccino', dias: [1, 2, 3, 4], textoDias: 'de lunes a jueves' },
     { id: 3, codigo: 'FRIO15', titulo: '15% en bebidas frías', descripcion: 'Todo noviembre',
       tipo: 'porcentaje', valor: 15, soloFria: true }
+  ],
+
+  // La pasarela de prueba rechaza siempre la tarjeta terminada en 0002
+  metodosPago: [
+    { id: 'm1', usuarioId: 1, tipo: 'Tarjeta', marca: 'Visa', terminacion: '4242' },
+    { id: 'm2', usuarioId: 1, tipo: 'Tarjeta', marca: 'Mastercard', terminacion: '0002' },
+    { id: 'm3', usuarioId: 2, tipo: 'Tarjeta', marca: 'Visa', terminacion: '4242' }
   ],
 
   direcciones: [

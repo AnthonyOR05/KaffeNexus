@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Perfil — KaffeNexus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/style.css">
+    <link rel="stylesheet" href="src/perfil.css">
+    <script src="src/main.js"></script>
+</head>
+<body>
+    <button type="button" class="theme-toggle" aria-label="Cambiar entre tema claro y oscuro">◐ Tema</button>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <section class="app-page">
+    <aside class="sidebar" id="barra-lateral"></aside>
+
+    <main class="main" id="contenido">
+        <div class="top-bar">
+        <button type="button" class="btn-volver" data-volver>← Volver</button>
+        <a class="cart-btn" href="carrito.html" data-carrito-enlace aria-label="Carrito, 0 productos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 7H6"/></svg>
+            Carrito <span class="cart-count" data-carrito-contador aria-hidden="true">0</span>
+        </a>
+        </div>
+
+        <h1 class="page-title">Perfil</h1>
+        <nav class="subnav" aria-label="Secciones del perfil">
+        <a href="#t-datos">Datos personales</a>
+        <a href="#t-dirs">Direcciones</a>
+        <a href="#t-metodos">Métodos de pago</a>
+        <a href="#t-notif">Notificaciones</a>
+        <a href="#t-ayuda">Ayuda</a>
+        </nav>
+
+        <!-- 1. Datos personales -->
+        <section class="bloque perfil-seccion" aria-labelledby="t-datos">
+        <h2 class="bloque-titulo" id="t-datos">Datos personales</h2>
+        <form id="form-datos" novalidate>
+            <div class="fila-campos">
+            <div class="field">
+                <label for="nombre">Nombre</label>
+                <input id="nombre" name="nombre" type="text" autocomplete="name" aria-describedby="nombre-error">
+                <p class="error-msg" id="nombre-error" role="alert"></p>
+            </div>
+            <div class="field">
+                <label for="correo">Correo electrónico</label>
+                <input id="correo" name="correo" type="email" autocomplete="email" aria-describedby="correo-error">
+                <p class="error-msg" id="correo-error" role="alert"></p>
+            </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <p class="ok-msg" id="ok-datos" role="status"></p>
+        </form>
+        </section>
+
+        <!-- 2. Direcciones -->
+        <section class="bloque perfil-seccion" aria-labelledby="t-dirs">
+        <h2 class="bloque-titulo" id="t-dirs">Direcciones</h2>
+        <ul class="lista-items" id="lista-dirs"></ul>
+        <button type="button" class="btn btn-outline" id="btn-agregar-dir">Agregar dirección</button>
+
+        <form id="form-dir" class="form-inline" novalidate hidden>
+            <h3 id="t-form-dir">Nueva dirección</h3>
+            <div class="fila-campos">
+            <div class="field">
+                <label for="dir-etiqueta">Nombre de la dirección</label>
+                <input id="dir-etiqueta" name="dir-etiqueta" type="text" placeholder="Ej. Casa, Trabajo" aria-describedby="dir-etiqueta-error">
+                <p class="error-msg" id="dir-etiqueta-error" role="alert"></p>
+            </div>
+            <div class="field">
+                <label for="dir-texto">Dirección</label>
+                <input id="dir-texto" name="dir-texto" type="text" autocomplete="street-address" placeholder="Calle, número y colonia" aria-describedby="dir-texto-error">
+                <p class="error-msg" id="dir-texto-error" role="alert"></p>
+            </div>
+            </div>
+            <div class="dlg-actions">
+            <button type="submit" class="btn btn-primary">Guardar dirección</button>
+            <button type="button" class="btn btn-outline" id="dir-cancelar">Cancelar</button>
+            </div>
+        </form>
+        <p class="ok-msg" id="ok-dirs" role="status"></p>
+        </section>
+
+        <!-- 3. Métodos de pago -->
+        <section class="bloque perfil-seccion" aria-labelledby="t-metodos">
+        <h2 class="bloque-titulo" id="t-metodos">Métodos de pago</h2>
+        <ul class="lista-items" id="lista-metodos"></ul>
+        <button type="button" class="btn btn-outline" id="btn-agregar-metodo">Agregar tarjeta</button>
+
+        <form id="form-metodo" class="form-inline" novalidate hidden>
+            <h3>Nueva tarjeta</h3>
+            <div class="fila-campos">
+            <div class="field">
+                <label for="met-numero">Número de tarjeta</label>
+                <input id="met-numero" name="met-numero" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" aria-describedby="met-numero-error">
+                <p class="error-msg" id="met-numero-error" role="alert"></p>
+            </div>
+            <div class="field">
+                <label for="met-vence">Vencimiento (MM/AA)</label>
+                <input id="met-vence" name="met-vence" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="08/29" aria-describedby="met-vence-error">
+                <p class="error-msg" id="met-vence-error" role="alert"></p>
+            </div>
+            </div>
+            <div class="dlg-actions">
+            <button type="submit" class="btn btn-primary">Guardar tarjeta</button>
+            <button type="button" class="btn btn-outline" id="met-cancelar">Cancelar</button>
+            </div>
+        </form>
+        <p class="ok-msg" id="ok-metodos" role="status"></p>
+        </section>
+
+        <!-- 4. Notificaciones -->
+        <section class="bloque perfil-seccion" aria-labelledby="t-notif">
+        <h2 class="bloque-titulo" id="t-notif">Notificaciones</h2>
+        <div id="lista-avisos"></div>
+        <p class="ok-msg" id="ok-notif" role="status"></p>
+        </section>
+
+        <!-- 5. Ayuda -->
+        <section class="bloque perfil-seccion" aria-labelledby="t-ayuda">
+        <h2 class="bloque-titulo" id="t-ayuda">Ayuda</h2>
+        <p class="section-sub" style="margin:0 0 14px;">¿Algo no funcionó como esperabas? Cuéntanos qué pasó.</p>
+        <button type="button" class="btn btn-outline" id="btn-reportar">Reportar un problema</button>
+
+        <form id="form-reporte" class="form-inline" novalidate hidden>
+            <div class="field">
+            <label for="rep-texto">Describe lo ocurrido</label>
+            <textarea id="rep-texto" name="rep-texto" aria-describedby="rep-texto-error"></textarea>
+            <p class="error-msg" id="rep-texto-error" role="alert"></p>
+            </div>
+            <div class="dlg-actions">
+            <button type="submit" class="btn btn-primary">Enviar reporte</button>
+            <button type="button" class="btn btn-outline" id="rep-cancelar">Cancelar</button>
+            </div>
+        </form>
+        <p class="ok-msg" id="ok-ayuda" role="status"></p>
+        </section>
+    </main>
+    </section>
+
+    <dialog id="dlg-confirmar" aria-labelledby="conf-titulo">
+    <form method="dialog">
+        <h2 id="conf-titulo"></h2>
+        <p class="section-sub" id="conf-texto" style="margin:0 0 18px;"></p>
+        <div class="dlg-actions">
+        <button type="submit" class="btn btn-outline" value="cancelar">Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="conf-ok" value="ok">Eliminar</button>
+        </div>
+    </form>
+    </dialog>
+
+    <script src="src/data.js"></script>
+    <script src="src/auth.js"></script>
+    <script src="src/componentes.js"></script>
+    <script src="src/perfil.js"></script>
+</body>
+</html>

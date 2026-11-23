@@ -95,7 +95,7 @@ const Carrito = {
     if(!promo) return { ok: false, mensaje: 'El código no es válido.' };
 
     const usuario = Auth.usuarioActual();
-    if(usuario && usuario.codigosUsados.includes(promo.codigo)){
+    if(usuario && Carrito.codigosUsados(usuario).includes(promo.codigo)){
       return { ok: false, mensaje: 'Este código ya se usó.' };
     }
     if(promo.dias && !promo.dias.includes(new Date().getDay())){
@@ -114,6 +114,18 @@ const Carrito = {
   },
 
   quitarCodigo(){ KN.borrar(Carrito.CLAVE_PROMO); },
+
+  // Códigos de un solo uso (como FIRST30) que el usuario ya ocupó
+  codigosUsados(usuario){
+    return usuario.codigosUsados.concat(KN.leer('kn-usados-' + usuario.id, []));
+  },
+  registrarUso(codigo){
+    const usuario = Auth.usuarioActual();
+    const promo = DATOS.promociones.find(p => p.codigo === codigo);
+    if(!usuario || !promo || !promo.unUso) return;
+    const usados = KN.leer('kn-usados-' + usuario.id, []);
+    if(!usados.includes(codigo)){ usados.push(codigo); KN.guardar('kn-usados-' + usuario.id, usados); }
+  },
 
   // Totales del pedido
   resumen(){

@@ -1,0 +1,38 @@
+/* KaffeNexus — estilos exclusivos de la pantalla de Perfil (perfil.html) */
+.subnav{display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 22px;}
+.subnav a{padding:8px 16px; border:1px solid var(--line); border-radius:999px; font-size:.88rem; font-weight:600; color:var(--ink); text-decoration:none; background:var(--card);}
+.subnav a:hover{border-color:var(--copper);}
+
+.perfil-seccion{max-width:780px; scroll-margin-top:16px;}
+.fila-campos{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px;}
+.field textarea{
+  width:100%; min-height:120px; padding:14px 16px; resize:vertical;
+  border:1px solid var(--line); border-radius:var(--radius-s);
+  background:var(--cream); color:var(--ink); font:inherit;
+}
+.field textarea[aria-invalid="true"]{border-color:var(--error);}
+.form-inline{margin-top:16px; padding-top:16px; border-top:1px solid var(--line);}
+.form-inline h3{font-size:1.05rem; margin-bottom:12px;}
+.perfil-seccion .dlg-actions{justify-content:flex-start; margin-top:14px;}
+
+/* Listas de direcciones y métodos de pago */
+.lista-items{list-style:none; margin-bottom:14px;}
+.item{display:flex; justify-content:space-between; align-items:center; gap:16px; padding:14px 0; border-bottom:1px solid var(--line);}
+.item:last-child{border-bottom:none;}
+.item-info p{color:var(--ink-soft); font-size:.9rem; margin-top:2px;}
+.item-acciones{display:flex; gap:12px; flex-wrap:wrap; justify-content:flex-end;}
+.etiqueta{display:inline-block; background:var(--copper); color:#fff; font-size:.72rem; font-weight:700; padding:2px 9px; border-radius:999px; margin-left:8px;}
+
+/* Interruptores de notificaciones */
+.switch{display:flex; gap:14px; align-items:center; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--line); cursor:pointer;}
+.switch:last-of-type{border-bottom:none;}
+.switch-texto small{display:block; color:var(--ink-soft); margin-top:2px;}
+.switch input{appearance:none; -webkit-appearance:none; width:46px; height:26px; flex:none; border-radius:999px; background:var(--ink-soft); position:relative; cursor:pointer; transition:background .15s;}
+.switch input::after{content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; transition:transform .15s;}
+.switch input:checked{background:var(--copper);}
+.switch input:checked::after{transform:translateX(20px);}
+
+@media (max-width: 560px){
+  .item{flex-direction:column; align-items:flex-start;}
+  .item-acciones{justify-content:flex-start;}
+}

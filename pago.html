@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Pago — KaffeNexus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/style.css">
+    <script src="src/main.js"></script>
+</head>
+<body>
+    <button type="button" class="theme-toggle" aria-label="Cambiar entre tema claro y oscuro">◐ Tema</button>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <section class="app-page">
+    <aside class="sidebar" id="barra-lateral"></aside>
+
+    <main class="main" id="contenido">
+        <div class="top-bar">
+        <button type="button" class="btn-volver" data-volver>← Volver</button>
+        <a class="cart-btn" href="carrito.html" data-carrito-enlace aria-label="Carrito, 0 productos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 7H6"/></svg>
+            Carrito <span class="cart-count" data-carrito-contador aria-hidden="true">0</span>
+        </a>
+        </div>
+
+        <h1 class="page-title">Pago</h1>
+        <p class="section-sub">Elige cómo quieres pagar tu pedido</p>
+        <p class="error-msg form-error" id="aviso-pago" role="alert"></p>
+
+        <form id="form-pago" novalidate>
+        <div class="cart-layout">
+            <div>
+            <section class="bloque" aria-labelledby="t-direccion">
+                <h2 class="bloque-titulo" id="t-direccion">Dirección de entrega</h2>
+                <p id="direccion-texto"></p>
+                <a class="link-btn" id="enlace-direccion" href="app.html">Cambiar dirección</a>
+            </section>
+
+            <fieldset class="bloque" id="metodo" role="radiogroup" aria-describedby="metodo-error">
+                <legend class="bloque-titulo">Método de pago</legend>
+                <div id="lista-metodos"></div>
+            </fieldset>
+            <p class="error-msg" id="metodo-error" role="alert"></p>
+            </div>
+
+            <aside class="resumen" aria-labelledby="titulo-resumen">
+            <h2 id="titulo-resumen">Resumen del pedido</h2>
+            <p class="meta" id="pago-cafeteria"></p>
+            <ul class="resumen-lista" id="pago-items"></ul>
+            <div class="resumen-fila"><span>Subtotal</span><span id="p-subtotal"></span></div>
+            <div class="resumen-fila" id="fila-descuento" hidden><span>Descuento</span><span id="p-descuento"></span></div>
+            <div class="resumen-fila"><span>Envío</span><span id="p-envio"></span></div>
+            <div class="resumen-fila total"><span>Total</span><span id="p-total"></span></div>
+            <p class="ok-msg" id="estado-pago" role="status"></p>
+            <button type="submit" class="btn btn-primary btn-bloque" id="btn-pagar">Pagar</button>
+            </aside>
+        </div>
+        </form>
+    </main>
+    </section>
+
+    <script src="src/data.js"></script>
+    <script src="src/auth.js"></script>
+    <script src="src/componentes.js"></script>
+    <script src="src/carrito.js"></script>
+    <script src="src/pedidos.js"></script>
+    <script src="src/pago.js"></script>
+</body>
+</html>

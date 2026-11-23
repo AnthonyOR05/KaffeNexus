@@ -21,6 +21,11 @@ const Auth = {
     // Se calcula el hash aunque el correo no exista para no revelar qué correos están registrados
     const calculado = await Auth.hash(usuario ? usuario.sal : 'sal-ficticia', clave);
     if(!usuario || usuario.hash !== calculado) return null;
+    // Si entra otra persona en el mismo navegador, se descarta el estado de la anterior
+    if(KN.leer('kn-ultimo-usuario', null) !== usuario.id){
+      ['kn-direcciones', 'kn-direccion-activa', 'kn-carrito', 'kn-promo'].forEach(clave => KN.borrar(clave));
+      KN.guardar('kn-ultimo-usuario', usuario.id);
+    }
     const token = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2));
     KN.guardar(Auth.CLAVE_SESION, { usuarioId: usuario.id, token: token, expira: Date.now() + Auth.DURACION_SESION_MS });
     return usuario;

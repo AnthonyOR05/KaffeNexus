@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Pedido confirmado — KaffeNexus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/style.css">
+    <script src="src/main.js"></script>
+</head>
+<body>
+    <button type="button" class="theme-toggle" aria-label="Cambiar entre tema claro y oscuro">◐ Tema</button>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <section class="app-page">
+    <aside class="sidebar" id="barra-lateral"></aside>
+
+    <main class="main" id="contenido">
+        <div class="top-bar">
+        <button type="button" class="btn-volver" data-volver>← Volver</button>
+        <a class="cart-btn" href="carrito.html" data-carrito-enlace aria-label="Carrito, 0 productos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 7H6"/></svg>
+            Carrito <span class="cart-count" data-carrito-contador aria-hidden="true">0</span>
+        </a>
+        </div>
+
+        <div id="conf-contenido">
+        <h1 class="page-title" id="conf-titulo" tabindex="-1">¡Pedido confirmado!</h1>
+        <p class="section-sub" role="status">Tu pago fue aprobado y avisamos a la cafetería.</p>
+
+        <section class="bloque" aria-label="Número de pedido">
+            <span class="meta">Número de pedido</span>
+            <p class="conf-numero" id="conf-numero"></p>
+        </section>
+
+        <dl class="bloque detalle">
+            <div><dt>Cafetería</dt><dd id="d-cafeteria"></dd></div>
+            <div><dt>Entrega en</dt><dd id="d-direccion"></dd></div>
+            <div><dt>Método de pago</dt><dd id="d-metodo"></dd></div>
+            <div><dt>Total pagado</dt><dd id="d-total"></dd></div>
+            <div><dt>Estado</dt><dd id="d-estado"></dd></div>
+        </dl>
+
+        <div class="acciones">
+            <a class="btn btn-primary" id="ver-seguimiento" href="pedidos.html">Ver seguimiento</a>
+            <a class="btn btn-outline" href="app.html">Ir a Inicio</a>
+        </div>
+        </div>
+
+        <section id="conf-nada" hidden>
+        <p class="error-msg" role="alert">No encontramos ese pedido.</p>
+        <a class="btn btn-primary" href="app.html" style="margin-top:18px;">Ir a Inicio</a>
+        </section>
+    </main>
+    </section>
+
+    <script src="src/data.js"></script>
+    <script src="src/auth.js"></script>
+    <script src="src/componentes.js"></script>
+    <script src="src/carrito.js"></script>
+    <script src="src/pedidos.js"></script>
+    <script src="src/confirmacion.js"></script>
+</body>
+</html>
