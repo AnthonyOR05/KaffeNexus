@@ -1,0 +1,17 @@
+/* KaffeNexus — estilos exclusivos de la pantalla de Pedidos (pedidos.html) */
+.lista-pedidos{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap:16px; margin-bottom:36px;}
+.pedido{background:var(--card); border:1px solid var(--line); border-radius:var(--radius-l); padding:20px; display:flex; flex-direction:column; gap:8px;}
+.pedido-cab{display:flex; justify-content:space-between; align-items:flex-start; gap:12px;}
+.pedido-cab h3{font-size:1.1rem; font-weight:600;}
+.pedido .meta{color:var(--ink-soft); font-size:.86rem;}
+.pedido-items{font-size:.92rem; flex:1;}
+.pedido-pie{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:6px;}
+.pedido-acciones{display:flex; gap:8px; flex-wrap:wrap; align-items:center;}
+.pedido-acciones .btn{padding:10px 16px; font-size:.88rem;}
+
+/* Etiqueta del estado del pedido */
+.estado-tag{flex:none; font-size:.78rem; font-weight:700; padding:3px 11px; border-radius:999px; border:1.5px solid currentColor;}
+.estado-tag.curso{color:var(--copper-text);}
+.estado-tag.ok{color:var(--success);}
+.estado-tag.cancelado{color:var(--error);}
+.calificado{font-size:.88rem; font-weight:600; color:var(--ink-soft);}

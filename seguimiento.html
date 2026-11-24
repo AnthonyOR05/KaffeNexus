@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Seguimiento del pedido — KaffeNexus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/style.css">
+    <link rel="stylesheet" href="src/seguimiento.css">
+    <script src="src/main.js"></script>
+</head>
+<body>
+    <button type="button" class="theme-toggle" aria-label="Cambiar entre tema claro y oscuro">◐ Tema</button>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <section class="app-page">
+    <aside class="sidebar" id="barra-lateral"></aside>
+
+    <main class="main" id="contenido">
+        <div class="top-bar">
+        <button type="button" class="btn-volver" data-volver>← Volver</button>
+        <a class="cart-btn" href="carrito.html" data-carrito-enlace aria-label="Carrito, 0 productos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 7H6"/></svg>
+            Carrito <span class="cart-count" data-carrito-contador aria-hidden="true">0</span>
+        </a>
+        </div>
+
+        <div id="seg-contenido">
+        <h1 class="page-title">Seguimiento del pedido</h1>
+        <p class="section-sub"><strong id="seg-numero"></strong> · <span id="seg-cafeteria"></span></p>
+
+        <section class="bloque" aria-labelledby="t-estado">
+            <h2 class="bloque-titulo" id="t-estado">Estado del pedido</h2>
+            <p class="estado-grande" id="estado-actual" role="status"></p>
+            <ol class="pasos" id="lista-pasos" aria-label="Avance del pedido"></ol>
+        </section>
+
+        <section class="bloque" id="bloque-entrega" aria-labelledby="t-entrega" hidden>
+            <h2 class="bloque-titulo" id="t-entrega">Avance de la entrega</h2>
+            <progress id="avance" max="100" value="0" aria-labelledby="t-entrega"></progress>
+            <p class="meta" id="avance-texto"></p>
+        </section>
+
+        <section class="bloque" aria-labelledby="t-detalle">
+            <h2 class="bloque-titulo" id="t-detalle">Detalle del pedido</h2>
+            <ul class="resumen-lista" id="seg-items"></ul>
+            <dl class="detalle">
+            <div><dt>Entrega en</dt><dd id="seg-direccion"></dd></div>
+            <div><dt>Método de pago</dt><dd id="seg-metodo"></dd></div>
+            <div><dt>Total</dt><dd id="seg-total"></dd></div>
+            </dl>
+        </section>
+
+        <p class="error-msg" id="aviso-cancelar" role="alert"></p>
+        <p class="ok-msg" id="mensaje-final" role="status"></p>
+        <div class="acciones">
+            <button type="button" class="btn btn-outline" id="btn-cancelar">Cancelar pedido</button>
+            <a class="btn btn-primary" href="app.html">Ir a Inicio</a>
+        </div>
+        </div>
+
+        <section id="seg-nada" hidden>
+        <p class="error-msg" role="alert">No encontramos ese pedido.</p>
+        <a class="btn btn-primary" href="app.html" style="margin-top:18px;">Ir a Inicio</a>
+        </section>
+    </main>
+    </section>
+
+    <div class="toast" id="toast" aria-hidden="true" hidden></div>
+
+    <dialog id="dlg-cancelar" aria-labelledby="cancelar-titulo">
+    <form method="dialog">
+        <h2 id="cancelar-titulo">¿Cancelar el pedido?</h2>
+        <p class="section-sub" style="margin:0 0 18px;">Solo se puede cancelar mientras el pedido está en estado «Recibido».</p>
+        <div class="dlg-actions">
+        <button type="submit" class="btn btn-outline" value="no">No, conservarlo</button>
+        <button type="submit" class="btn btn-primary" value="ok">Sí, cancelar pedido</button>
+        </div>
+    </form>
+    </dialog>
+
+    <script src="src/data.js"></script>
+    <script src="src/auth.js"></script>
+    <script src="src/componentes.js"></script>
+    <script src="src/pedidos.js"></script>
+    <script src="src/estados.js"></script>
+    <script src="src/seguimiento.js"></script>
+</body>
+</html>
