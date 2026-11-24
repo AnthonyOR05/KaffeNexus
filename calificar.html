@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Calificar pedido — KaffeNexus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/style.css">
+    <link rel="stylesheet" href="src/calificar.css">
+    <script src="src/main.js"></script>
+</head>
+<body>
+    <button type="button" class="theme-toggle" aria-label="Cambiar entre tema claro y oscuro">◐ Tema</button>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <section class="app-page">
+    <aside class="sidebar" id="barra-lateral"></aside>
+
+    <main class="main" id="contenido">
+        <div class="top-bar">
+        <button type="button" class="btn-volver" data-volver>← Volver</button>
+        <a class="cart-btn" href="carrito.html" data-carrito-enlace aria-label="Carrito, 0 productos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 7H6"/></svg>
+            Carrito <span class="cart-count" data-carrito-contador aria-hidden="true">0</span>
+        </a>
+        </div>
+
+        <div id="cal-contenido">
+        <h1 class="page-title">Calificar pedido</h1>
+        <p class="section-sub"><strong id="cal-numero"></strong> · <span id="cal-cafeteria"></span></p>
+
+        <section class="bloque" id="cal-resumen" aria-labelledby="t-cal-pedido">
+            <h2 class="bloque-titulo" id="t-cal-pedido">Tu pedido</h2>
+            <ul class="resumen-lista" id="cal-items"></ul>
+        </section>
+
+        <form class="bloque" id="cal-formulario" novalidate>
+            <fieldset class="fieldset-plano" id="estrellas" role="radiogroup" aria-describedby="estrellas-error">
+                <legend class="bloque-titulo">¿Cómo estuvo tu pedido?</legend>
+                <div class="estrellas" id="lista-estrellas"></div>
+                <p id="cal-etiqueta" aria-live="polite"></p>
+            </fieldset>
+            <p class="error-msg" id="estrellas-error" role="alert"></p>
+
+            <div class="field">
+                <label for="comentario">Comentario <span class="pista">Opcional · máximo 300 caracteres</span></label>
+                <textarea id="comentario" name="comentario" maxlength="300"></textarea>
+            </div>
+
+            <div class="acciones">
+                <button type="submit" class="btn btn-primary">Enviar calificación</button>
+                <a class="btn btn-outline" href="pedidos.html">Cancelar</a>
+            </div>
+        </form>
+
+        <section class="bloque" id="cal-resultado" aria-labelledby="cal-resultado-titulo" hidden>
+            <h2 class="bloque-titulo" id="cal-resultado-titulo" tabindex="-1"></h2>
+            <p class="resultado-estrellas" id="cal-resultado-estrellas" role="img"></p>
+            <p class="meta" id="cal-resultado-texto"></p>
+            <p class="comentario-guardado" id="cal-resultado-comentario" hidden></p>
+            <div class="acciones" style="margin-top:14px;">
+            <a class="btn btn-primary" href="pedidos.html">Ver mis pedidos</a>
+            <a class="btn btn-outline" href="app.html">Ir a Inicio</a>
+            </div>
+        </section>
+        </div>
+
+        <section id="cal-mensaje" hidden>
+        <p class="error-msg" id="cal-mensaje-texto" role="alert"></p>
+        <a class="btn btn-primary" id="cal-mensaje-enlace" href="pedidos.html" style="margin-top:18px;"></a>
+        </section>
+    </main>
+    </section>
+
+    <script src="src/data.js"></script>
+    <script src="src/auth.js"></script>
+    <script src="src/componentes.js"></script>
+    <script src="src/pedidos.js"></script>
+    <script src="src/estados.js"></script>
+    <script src="src/calificar.js"></script>
+</body>
+</html>
