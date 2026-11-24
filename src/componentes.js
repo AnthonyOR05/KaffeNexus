@@ -20,7 +20,7 @@ const Componentes = {
     ];
     aside.innerHTML =
       '<div class="brand-mark">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="26" height="26" aria-hidden="true"><path d="M4 8h13a3 3 0 0 1 0 6h-1"/><path d="M4 8v7a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8"/></svg>' +
+        '<img src="img/logo-kaffenexus.png" alt="" height="28">' +
         '<span>KaffeNexus</span></div>' +
       '<nav class="nav-list" aria-label="Navegación principal">' +
       enlaces.map(function(e){
